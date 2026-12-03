@@ -68,6 +68,8 @@ D. Actualizar Estudiante (PUT)
 URL: http://localhost:3001/api/estudiantes/1
 
 Body (JSON):
+
+```json
 {
 "codigo": "20261001",
 "nombres": "Diego Alonso",
@@ -110,3 +112,4 @@ Body (JSON):
 
 E. Eliminar Curso (DELETE)
 URL: http://localhost:3002/api/cursos/1
+```
