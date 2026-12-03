@@ -71,12 +71,13 @@ Body (JSON):
 
 ```json
 {
-"codigo": "20261001",
-"nombres": "Diego Alonso",
-"apellidos": "Zegarra",
-"correo": "diego.zegarra@xyz.edu.pe",
-"carrera": "Ingeniería de Software"
+  "codigo": "20261001",
+  "nombres": "Diego Alonso",
+  "apellidos": "Zegarra",
+  "correo": "diego.zegarra@xyz.edu.pe",
+  "carrera": "Ingeniería de Software"
 }
+```
 
 E. Eliminar Estudiante (DELETE)
 URL: http://localhost:3001/api/estudiantes/1
@@ -86,12 +87,15 @@ URL: http://localhost:3001/api/estudiantes/1
    URL: http://localhost:3002/api/cursos
 
 Body (JSON):
+
+```json
 {
-"codigo": "12345",
-"nombre": "Desarrollo de Aplicaciones Web",
-"creditos": 4,
-"docente": "Christian Vega"
+  "codigo": "12345",
+  "nombre": "Desarrollo de Aplicaciones Web",
+  "creditos": 4,
+  "docente": "Christian Vega"
 }
+```
 
 B. Listar Cursos (GET)
 URL: http://localhost:3002/api/cursos
@@ -103,13 +107,15 @@ D. Actualizar Curso (PUT)
 URL: http://localhost:3002/api/cursos/1
 
 Body (JSON):
+
+```json
 {
-"codigo": "0293193",
-"nombre": "base de datos",
-"creditos": 3,
-"docente": "del carpio"
+  "codigo": "0293193",
+  "nombre": "base de datos",
+  "creditos": 3,
+  "docente": "del carpio"
 }
+```
 
 E. Eliminar Curso (DELETE)
 URL: http://localhost:3002/api/cursos/1
-```
