@@ -4,14 +4,14 @@ const { createProxyMiddleware } = require('http-proxy-middleware');
 require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+app.disable('x-powered-by');
 
+const PORT = process.env.PORT || 3000;
 const ESTUDIANTES_URL = process.env.MS_ESTUDIANTES_URL || 'http://localhost:3001';
 const CURSOS_URL = process.env.MS_CURSOS_URL || 'http://localhost:3002';
 
-app.use(cors());
+app.use(cors({ origin: process.env.CORS_ORIGIN || 'http://localhost:3000' }));
 
-// Health check del Gateway
 app.get('/health', (req, res) => {
   res.status(200).json({
     status: 'OK',
@@ -23,7 +23,6 @@ app.get('/health', (req, res) => {
   });
 });
 
-// Proxy hacia Microservicio de Estudiantes (puerto 3001)
 app.use(
   '/api/estudiantes',
   createProxyMiddleware({
@@ -33,7 +32,6 @@ app.use(
   })
 );
 
-// Proxy hacia Microservicio de Cursos (puerto 3002)
 app.use(
   '/api/cursos',
   createProxyMiddleware({
