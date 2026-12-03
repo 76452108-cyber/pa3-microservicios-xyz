@@ -1,0 +1,30 @@
+services:
+  db-estudiantes:
+    image: postgres:16-alpine
+    container_name: pg_estudiantes
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: estudiantes_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata_estudiantes:/var/lib/postgresql/data
+
+  db-cursos:
+    image: postgres:16-alpine
+    container_name: pg_cursos
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: cursos_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata_cursos:/var/lib/postgresql/data
+
+volumes:
+  pgdata_estudiantes:
+  pgdata_cursos:
